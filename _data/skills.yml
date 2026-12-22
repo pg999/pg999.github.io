@@ -1,0 +1,26 @@
+# Skill groups, in the order shown. Separate skills with commas.
+# If a line of text contains a colon followed by a space, put "double quotes" around it.
+
+- group: Languages
+  skills: Rust, Python, JavaScript, SQL, PHP
+
+- group: Data engineering
+  skills: Distributed computing, parallel processing, ETL pipelines, data warehousing, orchestration systems, Dask, Apache Airflow, Numba, CUDA
+
+- group: AI and machine learning
+  skills: TensorFlow, scikit-learn, RNN, LSTM, CNN, transfer learning, XGBoost, LightGBM, CatBoost, Random Forest, K-Means, DBSCAN
+
+- group: Geospatial and remote sensing
+  skills: LiDAR processing, raster processing, GIS analytics, GDAL, GeoServer, LeafletJS, QGIS, CloudCompare
+
+- group: Software engineering
+  skills: Django, Flask, ReactJS, AngularJS, REST APIs, full-stack development
+
+- group: Databases
+  skills: PostgreSQL, MySQL, Redis, FoundationDB, DataFusion
+
+- group: Cloud and infrastructure
+  skills: GCP, AWS S3, DevOps, Wasabi Cloud storage
+
+- group: Leadership
+  skills: Team building, agile delivery, project roadmaps, client engagement, cross-functional collaboration

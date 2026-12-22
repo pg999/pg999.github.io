@@ -1,0 +1,13 @@
+# Degrees and certifications. "link" and "link_text" are optional.
+# If a line of text contains a colon followed by a space, put "double quotes" around it.
+
+degrees:
+  - name: Bachelor of Technology in Computer Science
+    school: Jaypee Institute of Information Technology
+    dates: August 2014 to May 2018
+
+certifications:
+  - name: Deep Learning Specialisation
+    dates: June 2025
+    link: https://coursera.org/share/92cdab777b19304e08208e326f72970e
+    link_text: View certificate on Coursera

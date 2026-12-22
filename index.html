@@ -1,86 +1,160 @@
-
+---
+# The page layout. To change the text, edit the files in _data/ instead.
+---
+{%- assign me = site.data.profile -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Engineer and Technology Consultant building scalable AI, data and intelligent software systems.">
-  <title>Your Name | AI Engineer & Consultant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ me.name | escape }} | {{ me.title | escape }}</title>
+  <meta name="description" content="{{ me.description | escape }}">
+  <link rel="canonical" href="{{ site.url }}/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ me.name | escape }} | {{ me.title | escape }}">
+  <meta property="og:description" content="{{ me.description | escape }}">
+  <meta property="og:url" content="{{ site.url }}/">
+  <meta name="theme-color" content="#123c43">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123c43'/%3E%3Cpath d='M4 22q6-12 12-5t12-6' fill='none' stroke='%23ff7a59' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ me.name | jsonify }},
+    "jobTitle": {{ me.current_job | jsonify }},
+    "url": "{{ site.url }}/",
+    "worksFor": {"@type": "Organization", "name": {{ me.current_company | jsonify }}},
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": {{ site.data.education.degrees[0].school | jsonify }}},
+    "sameAs": [{{ me.linkedin | jsonify }}]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header>
-    <a class="logo" href="#">Pramud Gupta</a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#expertise">Expertise</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <div class="top">
+    <header class="wrap">
+      <a class="name" href="#main">{{ me.name | escape }}</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero wrap" id="main">
+      <div class="intro">
+        <h1>{{ me.headline | escape }}</h1>
+        <p>{{ me.intro | escape }}</p>
+        <p class="actions">
+          {%- if me.resume %}
+          <a class="button" href="{{ me.resume | uri_escape }}" download>Download resume</a>
+          {%- endif %}
+          <a class="button quiet" href="mailto:{{ me.email | escape }}">Email me</a>
+          <a class="button quiet" href="{{ me.linkedin | escape }}">LinkedIn</a>
+        </p>
+      </div>
+      <div class="scene">
+        <canvas id="terrain" role="img" aria-label="Point cloud of a river valley with buildings. Raising the water level floods the lower ones."></canvas>
+        <div class="control">
+          <label for="level">Raise the water</label>
+          <input id="level" type="range" min="0" max="100" value="22">
+          <output id="count" for="level"></output>
+        </div>
+        <p class="note">Synthetic terrain, inspired by my work with LiDAR data. Drag to rotate.</p>
+      </div>
+    </section>
+  </div>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">AI ENGINEER · TECHNOLOGY CONSULTANT</p>
-
-      <h1>
-        Building intelligent systems
-        for real-world problems.
-      </h1>
-
-      <p class="intro">
-        I help businesses build scalable AI solutions,
-        intelligent data systems and next-generation software.
-      </p>
-
-      <a class="button" href="#contact">Let's work together</a>
-    </section>
-
-    <section id="about">
-      <p class="eyebrow">01 / ABOUT</p>
-      <h2>Turning complex problems into intelligent solutions.</h2>
-      <p>
-        I am a technology professional with experience in
-        AI, machine learning, data engineering and distributed systems.
-        I enjoy designing and building technology that solves
-        meaningful business problems.
-      </p>
-    </section>
-
-    <section id="expertise">
-      <p class="eyebrow">02 / EXPERTISE</p>
-      <h2>What I work on</h2>
-      <div class="grid">
-        <div>Enterprise AI & GenAI</div>
-        <div>Agentic AI & Automation</div>
-        <div>Data Engineering</div>
-        <div>Geospatial AI</div>
-        <div>Predictive Analytics</div>
-        <div>Distributed Systems</div>
+    <section class="work" id="work">
+      <div class="wrap">
+        <h2>Selected work</h2>
+        <div class="projects">
+          {%- for project in site.data.projects %}
+          <article>
+            <p class="figure">{{ project.highlight | escape }}</p>
+            <h3>{{ project.name | escape }}</h3>
+            <p>{{ project.description | escape }}</p>
+            <p class="where">{{ project.company | escape }}</p>
+          </article>
+          {%- endfor %}
+        </div>
       </div>
     </section>
 
-    <section id="projects">
-      <p class="eyebrow">03 / SELECTED WORK</p>
-      <h2>Projects & Case Studies</h2>
-      <p>
-        A collection of engineering projects, AI implementations
-        and technical solutions.
-      </p>
+    <section id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
+        {%- for job in site.data.experience %}
+        <article class="job">
+          <div>
+            <h3>{{ job.title | escape }}</h3>
+            <p>{{ job.company | escape }}<br>{{ job.location | escape }}</p>
+            <p class="dates">{{ job.dates | escape }}</p>
+          </div>
+          <ul>
+            {%- for point in job.points %}
+            <li>{{ point | escape }}</li>
+            {%- endfor %}
+          </ul>
+        </article>
+        {%- endfor %}
+      </div>
     </section>
 
-    <section id="contact">
-      <p class="eyebrow">04 / CONTACT</p>
-      <h2>Have a challenging problem to solve?</h2>
-      <p>Let's explore how technology can help your business.</p>
-      <a class="button" href="mailto:your@email.com">Get in touch</a>
+    <section class="skills" id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <dl>
+          {%- for item in site.data.skills %}
+          <div><dt>{{ item.group | escape }}</dt><dd>{{ item.skills | escape }}</dd></div>
+          {%- endfor %}
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap study">
+        <div>
+          <h2>Education</h2>
+          {%- for degree in site.data.education.degrees %}
+          <h3>{{ degree.name | escape }}</h3>
+          <p>{{ degree.school | escape }}</p>
+          <p class="dates">{{ degree.dates | escape }}</p>
+          {%- endfor %}
+        </div>
+        <div>
+          <h2>Certification</h2>
+          {%- for cert in site.data.education.certifications %}
+          <h3>{{ cert.name | escape }}</h3>
+          {%- if cert.link %}
+          <p><a href="{{ cert.link | escape }}">{{ cert.link_text | default: "View certificate" | escape }}</a></p>
+          {%- endif %}
+          <p class="dates">{{ cert.dates | escape }}</p>
+          {%- endfor %}
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    © 2026 Your Name. All rights reserved.
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p><a class="mail" href="mailto:{{ me.email | escape }}">{{ me.email | escape }}</a></p>
+      <p><a href="{{ me.linkedin | escape }}">LinkedIn</a></p>
+      {%- if me.resume %}
+      <p><a href="{{ me.resume | uri_escape }}" download>Download resume (PDF)</a></p>
+      {%- endif %}
+      <p class="copy">© {{ me.copyright_year }} {{ me.name | escape }}</p>
+    </div>
   </footer>
 
+  <script src="js/terrain.js"></script>
 </body>
 </html>

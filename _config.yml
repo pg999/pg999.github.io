@@ -1,0 +1,5 @@
+# Site settings for GitHub Pages. To edit the text on the site, use the files in _data/.
+url: https://pg999.github.io
+exclude:
+  - README.md
+  - preview.sh

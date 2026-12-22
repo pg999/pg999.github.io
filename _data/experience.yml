@@ -1,0 +1,55 @@
+# Your jobs, newest first. Copy a block to add a job. Each line under "points" is one bullet.
+# If a line of text contains a colon followed by a space, put "double quotes" around it.
+
+- title: Data Science Manager
+  company: reThought Flood
+  location: Denver, Colorado
+  dates: April 2024 to present
+  points:
+    - Manage and mentor a cross-functional team of data scientists and engineers, driving roadmaps, technical design and end-to-end delivery.
+    - Architected and deployed a distributed orchestration system that manages worker processes across servers, with task scheduling, log tracking, health monitoring and real-time alerts.
+    - Developed geospatial and remote sensing algorithms that extract structural and environmental features from LiDAR and satellite data.
+    - Led the creation of real-time feature extraction services that combine environmental and sensor data for resilience scoring and predictive modelling.
+    - Engineered an LLM-driven cleaning pipeline that structures unstructured policy data using multi-level prompt engineering.
+    - Built and maintained Apache Airflow pipelines that automate ETL and improve the reliability of production ML systems.
+    - Used Dask to process geospatial and insurance datasets too large to fit in memory.
+
+- title: Senior Backend Engineer
+  company: Cyber Boxer
+  location: Tallinn, Estonia
+  dates: April 2022 to March 2024
+  points:
+    - Directed a team building an end-to-end ML platform that processed hundreds of GBs of multi-modal data to generate predictive insights at national scale.
+    - Benchmarked XGBoost, LightGBM, CatBoost and Random Forest models, with production deployment covering 150M+ entities.
+    - Led development of a geospatial visualisation platform with multiple live data layers, using GeoServer, LeafletJS and TypeScript.
+    - Designed automated pipelines for ingestion, preprocessing, feature engineering and storage, producing terabytes of structured feature data.
+    - Managed terabyte-scale data with optimised warehousing, redundancy and performance tuning.
+
+- title: Backend Engineer
+  company: Cyber Boxer
+  location: Tallinn, Estonia
+  dates: April 2021 to March 2022
+  points:
+    - Recruited, mentored and led a team of two engineers and one data engineer.
+    - Built an automated reporting system that generates complex analytics reports from APIs and web-scraped datasets.
+    - Applied DBSCAN clustering to detect event hotspots in large historical datasets.
+    - Managed Google Cloud infrastructure and a Wasabi S3 data warehouse for analytics and web applications.
+
+- title: Software Engineer
+  company: Cyber Boxer
+  location: Tallinn, Estonia
+  dates: April 2019 to March 2021
+  points:
+    - Delivered a full-stack MVP in four months with Django, AngularJS and PostgreSQL.
+    - Built scalable ingestion pipelines from 20+ digital sources, standardising unstructured information.
+    - Applied NLP, including named entity recognition and similarity matching, to extract features from large text datasets.
+    - Designed ML models and deployed them through REST APIs into operational workflows.
+    - Mentored interns into full-time engineers.
+
+- title: Software Developer
+  company: Dentalkart
+  location: New Delhi, India
+  dates: May 2018 to March 2019
+  points:
+    - Developed backend modules and automation tools for e-commerce operations and internal ERP systems.
+    - Automated processes across logistics and support workflows.

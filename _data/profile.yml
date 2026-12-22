@@ -1,0 +1,28 @@
+# Your name, introduction, contact details and resume.
+# If a line of text contains a colon followed by a space, put "double quotes" around it.
+
+name: Pramud Gupta
+title: AI & Data Engineer
+headline: I build AI and data systems that work at terabyte scale.
+intro: >-
+  I’m Pramud Gupta, an AI and data engineer with 7+ years of experience in
+  analytics platforms, machine learning and geospatial software. I currently
+  manage data science at reThought Flood.
+
+email: pramudgupta@gmail.com
+linkedin: https://www.linkedin.com/in/pramud-gupta
+
+# The resume visitors download. To update it, put the new PDF in the pdf folder
+# and make sure this matches its file name. Leave it empty to hide the button.
+resume: pdf/Pramud Gupta - AI and Data Engineer - Resume.pdf
+
+# The description search engines and link previews show.
+description: >-
+  Pramud Gupta is an AI and data engineer with 7+ years of experience building
+  analytics platforms, machine learning systems and geospatial software.
+
+# Used by search engines only.
+current_job: Data Science Manager
+current_company: reThought Flood
+
+copyright_year: 2026

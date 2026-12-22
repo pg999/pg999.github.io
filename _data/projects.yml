@@ -1,0 +1,32 @@
+# "Selected work", in the order shown. Copy a block to add a project, or delete one to remove it.
+# If a line of text contains a colon followed by a space, put "double quotes" around it.
+
+- highlight: 150M+ buildings
+  name: Address-to-building matching
+  description: A high-accuracy algorithm that maps unstructured text addresses to building polygons.
+  company: Cyber Boxer
+
+- highlight: Hours to seconds
+  name: Portfolio analytics engine
+  description: Processes portfolios of 10,000+ sample files using Polars, Pandas and custom data structures.
+  company: Cyber Boxer
+
+- highlight: 2 days to 10 minutes
+  name: reBOT, a data-wrangling tool
+  description: Turns irregular, unstructured Excel files into structured formats, replacing slow manual processing.
+  company: Cyber Boxer
+
+- highlight: Terabytes, many VMs
+  name: Distributed data processing
+  description: An engine that generates and analyses data across multiple VMs for advanced modelling and analytics.
+  company: reThought Flood
+
+- highlight: Faster risk profiles
+  name: AI agent for underwriters
+  description: Aggregates and extracts insights from multiple documents, so underwriters can profile risk quickly.
+  company: reThought Flood
+
+- highlight: In development now
+  name: Real-time analytics engine
+  description: A high-performance engine in Rust and DataFusion, using parallel and distributed computing.
+  company: reThought Flood
